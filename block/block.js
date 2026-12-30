@@ -3,6 +3,7 @@
   var el = wp.element.createElement;
   var Fragment = wp.element.Fragment;
   var InspectorControls = wp.blockEditor.InspectorControls;
+  var useBlockProps = wp.blockEditor.useBlockProps;
   var PanelBody = wp.components.PanelBody;
   var SelectControl = wp.components.SelectControl;
   var TextControl = wp.components.TextControl;
@@ -31,6 +32,16 @@
     edit: function (props) {
       var attrs = props.attributes;
       var setAttributes = props.setAttributes;
+      // apiVersion 3: wrap the editor preview with useBlockProps for iframe editor compatibility.
+      var blockProps = useBlockProps({
+        className: "oag-concierge-block-preview",
+        style: {
+          border: "1px dashed #94a3b8",
+          borderRadius: "8px",
+          padding: "16px",
+          background: "#f8fafc",
+        },
+      });
       return el(
         Fragment,
         null,
@@ -123,15 +134,7 @@
         ),
         el(
           "div",
-          {
-            className: "oag-concierge-block-preview",
-            style: {
-              border: "1px dashed #94a3b8",
-              borderRadius: "8px",
-              padding: "16px",
-              background: "#f8fafc",
-            },
-          },
+          blockProps,
           el("strong", null, __("Our Area Guide Concierge", "our-area-guide-concierge")),
           el(
             "p",
