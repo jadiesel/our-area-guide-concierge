@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "our-area-guide/concierge",
+  "title": "Our Area Guide Concierge",
+  "category": "widgets",
+  "icon": "location-alt",
+  "description": "Embed the free Our Area Guide Local Concierge widget for vacation rentals and hotels.",
+  "keywords": ["concierge", "local guide", "vacation rental", "area guide"],
+  "textdomain": "our-area-guide-concierge",
+  "attributes": {
+    "region": {
+      "type": "string",
+      "default": "flathead-valley"
+    },
+    "town": {
+      "type": "string",
+      "default": ""
+    },
+    "partner": {
+      "type": "string",
+      "default": ""
+    },
+    "theme": {
+      "type": "string",
+      "default": "dark"
+    },
+    "accent": {
+      "type": "string",
+      "default": ""
+    },
+    "radius": {
+      "type": "number",
+      "default": 12
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "editorScript": "oag-concierge-block"
+}

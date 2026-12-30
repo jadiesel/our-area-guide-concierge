@@ -1,0 +1,153 @@
+(function (wp) {
+  var registerBlockType = wp.blocks.registerBlockType;
+  var el = wp.element.createElement;
+  var Fragment = wp.element.Fragment;
+  var InspectorControls = wp.blockEditor.InspectorControls;
+  var PanelBody = wp.components.PanelBody;
+  var SelectControl = wp.components.SelectControl;
+  var TextControl = wp.components.TextControl;
+  var RangeControl = wp.components.RangeControl;
+  var __ = wp.i18n.__;
+
+  var regions = (window.oagConciergeBlock && window.oagConciergeBlock.regions) || [
+    "flathead-valley",
+  ];
+  var regionOptions = regions.map(function (slug) {
+    return { label: slug, value: slug };
+  });
+
+  registerBlockType("our-area-guide/concierge", {
+    title: __("Our Area Guide Concierge", "our-area-guide-concierge"),
+    icon: "location-alt",
+    category: "widgets",
+    attributes: {
+      region: { type: "string", default: "flathead-valley" },
+      town: { type: "string", default: "" },
+      partner: { type: "string", default: "" },
+      theme: { type: "string", default: "dark" },
+      accent: { type: "string", default: "" },
+      radius: { type: "number", default: 12 },
+    },
+    edit: function (props) {
+      var attrs = props.attributes;
+      var setAttributes = props.setAttributes;
+      return el(
+        Fragment,
+        null,
+        el(
+          InspectorControls,
+          null,
+          el(
+            PanelBody,
+            { title: __("Concierge settings", "our-area-guide-concierge"), initialOpen: true },
+            el(SelectControl, {
+              label: __("Region", "our-area-guide-concierge"),
+              value: attrs.region,
+              options: regionOptions,
+              onChange: function (value) {
+                setAttributes({ region: value });
+              },
+            }),
+            el(
+              "p",
+              {
+                className: "oag-concierge-region-help",
+                style: {
+                  margin: "0 0 12px",
+                  fontSize: "12px",
+                  lineHeight: "1.45",
+                  color: "#64748b",
+                },
+              },
+              __(
+                "New regions roll out in Q1 2027. Don't see yours? ",
+                "our-area-guide-concierge"
+              ),
+              el(
+                "a",
+                {
+                  href: "https://ourareaguide.com/for-hosts/#request-region",
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                },
+                __("Request your region", "our-area-guide-concierge")
+              ),
+              "."
+            ),
+            el(TextControl, {
+              label: __("Town slug (optional)", "our-area-guide-concierge"),
+              value: attrs.town,
+              onChange: function (value) {
+                setAttributes({ town: value });
+              },
+              help: __("e.g. kalispell, whitefish", "our-area-guide-concierge"),
+            }),
+            el(TextControl, {
+              label: __("Partner slug", "our-area-guide-concierge"),
+              value: attrs.partner,
+              onChange: function (value) {
+                setAttributes({ partner: value });
+              },
+              help: __("kebab-case property or company slug", "our-area-guide-concierge"),
+            }),
+            el(SelectControl, {
+              label: __("Theme", "our-area-guide-concierge"),
+              value: attrs.theme,
+              options: [
+                { label: "Dark", value: "dark" },
+                { label: "Light", value: "light" },
+                { label: "Auto", value: "auto" },
+              ],
+              onChange: function (value) {
+                setAttributes({ theme: value });
+              },
+            }),
+            el(TextControl, {
+              label: __("Accent hex (optional)", "our-area-guide-concierge"),
+              value: attrs.accent,
+              onChange: function (value) {
+                setAttributes({ accent: value.replace(/^#/, "") });
+              },
+              help: __("6-char hex without #, e.g. 2E6F40", "our-area-guide-concierge"),
+            }),
+            el(RangeControl, {
+              label: __("Border radius (px)", "our-area-guide-concierge"),
+              value: attrs.radius,
+              onChange: function (value) {
+                setAttributes({ radius: value });
+              },
+              min: 0,
+              max: 24,
+            })
+          )
+        ),
+        el(
+          "div",
+          {
+            className: "oag-concierge-block-preview",
+            style: {
+              border: "1px dashed #94a3b8",
+              borderRadius: "8px",
+              padding: "16px",
+              background: "#f8fafc",
+            },
+          },
+          el("strong", null, __("Our Area Guide Concierge", "our-area-guide-concierge")),
+          el(
+            "p",
+            { style: { margin: "8px 0 0", fontSize: "13px", color: "#475569" } },
+            "Region: " +
+              attrs.region +
+              (attrs.town ? " · Town: " + attrs.town : "") +
+              (attrs.partner ? " · Partner: " + attrs.partner : "") +
+              " · Theme: " +
+              attrs.theme
+          )
+        )
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
+})(window.wp);
