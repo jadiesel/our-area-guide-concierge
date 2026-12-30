@@ -25,7 +25,7 @@ Paste this into Grok, ChatGPT, Cursor, Lovable, v0, or Bolt:
 ```text
 Add the free Our Area Guide Local Concierge widget to our Guest Info / Area Guide page: https://ourareaguide.com/embed/flathead-valley/concierge/?partner=my-cabin&town=whitefish&theme=auto&accent=2E6F40&radius=12
 Customize partner (property slug), town (town slug), theme (auto/dark/light), accent (6-character hex without #), and radius (0–24) to match our site.
-Embed it as a responsive iframe spanning the full container width, 560px tall, with loading="lazy" and border: 0.
+Embed it as a responsive iframe spanning the full container width, 240px tall, with loading="lazy" and border: 0.
 Keep the "Powered by Our Area Guide" attribution link intact.
 ```
 
@@ -34,7 +34,7 @@ Keep the "Powered by Our Area Guide" attribution link intact.
 Paste into an HTML or embed block on Wix, Squarespace, WordPress, Lodgify, OwnerRez, Guesty, or Hospitable:
 
 ```html
-<iframe src="https://ourareaguide.com/embed/flathead-valley/concierge/?partner=my-cabin&town=whitefish&theme=auto&accent=2E6F40&radius=12" title="Our Area Guide Local Concierge" loading="lazy" style="width:100%;height:560px;border:0;" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<iframe src="https://ourareaguide.com/embed/flathead-valley/concierge/?partner=my-cabin&town=whitefish&theme=auto&accent=2E6F40&radius=12" title="Our Area Guide Local Concierge" loading="lazy" style="width:100%;height:240px;border:0;" referrerpolicy="no-referrer-when-downgrade"></iframe>
 ```
 
 ## Option 3 — Lightweight Script Loader

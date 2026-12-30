@@ -159,7 +159,7 @@ function oag_concierge_render_iframe($atts) {
     $html .= ' title="' . esc_attr($title) . '"';
     $html .= ' loading="lazy"';
     $html .= ' referrerpolicy="no-referrer-when-downgrade"';
-    $html .= ' style="width:100%;height:560px;border:0;display:block;"';
+    $html .= ' style="width:100%;height:240px;border:0;display:block;"';
     $html .= ' allow="clipboard-write"';
     $html .= '></iframe>';
     $html .= '</div>';
