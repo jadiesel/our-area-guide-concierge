@@ -3,7 +3,7 @@
  * Plugin Name:       Our Area Guide Concierge
  * Plugin URI:        https://ourareaguide.com/for-hosts/
  * Description:       Embed the free Our Area Guide Local Concierge widget via shortcode or Gutenberg block. Zero external JS dependencies, zero database tables.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Our Area Guide
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('OAG_CONCIERGE_VERSION', '1.0.0');
+define('OAG_CONCIERGE_VERSION', '1.0.1');
 define('OAG_CONCIERGE_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('OAG_CONCIERGE_PLUGIN_URL', plugin_dir_url(__FILE__));
 define('OAG_CONCIERGE_ORIGIN', 'https://ourareaguide.com');
@@ -91,6 +91,31 @@ function oag_concierge_sanitize_accent($raw) {
 }
 
 /**
+ * Sanitize hide tokens (comma-separated). Currently `lodging`.
+ *
+ * @param mixed $raw Raw input.
+ * @return string Empty when none allowed.
+ */
+function oag_concierge_sanitize_hide($raw) {
+    if (!is_string($raw)) {
+        return '';
+    }
+    $parts = preg_split('/[,+\s]+/', strtolower(trim($raw)));
+    if (!is_array($parts)) {
+        return '';
+    }
+    $allowed = array('lodging');
+    $out = array();
+    foreach ($parts as $part) {
+        $token = trim($part);
+        if ($token !== '' && in_array($token, $allowed, true) && !in_array($token, $out, true)) {
+            $out[] = $token;
+        }
+    }
+    return implode(',', $out);
+}
+
+/**
  * Sanitize border radius 0–24.
  *
  * @param mixed $raw Raw input.
@@ -135,6 +160,10 @@ function oag_concierge_embed_url($atts) {
     }
     $radius = oag_concierge_sanitize_radius(isset($atts['radius']) ? $atts['radius'] : 12);
     $query['radius'] = (string) $radius;
+    $hide = oag_concierge_sanitize_hide(isset($atts['hide']) ? $atts['hide'] : '');
+    if ($hide !== '') {
+        $query['hide'] = $hide;
+    }
 
     $base = OAG_CONCIERGE_ORIGIN . '/embed/' . rawurlencode($region) . '/concierge/';
     return add_query_arg($query, $base);
@@ -167,7 +196,7 @@ function oag_concierge_render_iframe($atts) {
 }
 
 /**
- * Shortcode: [oag_concierge region="flathead-valley" town="" partner="" theme="auto" accent="" radius="12"]
+ * Shortcode: [oag_concierge region="flathead-valley" town="" partner="" theme="auto" accent="" radius="12" hide="lodging"]
  *
  * @param array|string $atts Shortcode attributes.
  * @return string
@@ -181,6 +210,7 @@ function oag_concierge_shortcode($atts) {
             'theme'   => 'dark',
             'accent'  => '',
             'radius'  => '12',
+            'hide'    => 'lodging',
         ),
         $atts,
         'oag_concierge'
@@ -239,6 +269,7 @@ function oag_concierge_render_block($attributes) {
         'theme'   => isset($attributes['theme']) ? $attributes['theme'] : 'dark',
         'accent'  => isset($attributes['accent']) ? $attributes['accent'] : '',
         'radius'  => isset($attributes['radius']) ? $attributes['radius'] : 12,
+        'hide'    => isset($attributes['hide']) ? $attributes['hide'] : 'lodging',
     );
     return oag_concierge_render_iframe($atts);
 }

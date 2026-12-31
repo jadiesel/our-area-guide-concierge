@@ -8,6 +8,7 @@
   var SelectControl = wp.components.SelectControl;
   var TextControl = wp.components.TextControl;
   var RangeControl = wp.components.RangeControl;
+  var ToggleControl = wp.components.ToggleControl;
   var __ = wp.i18n.__;
 
   var regions = (window.oagConciergeBlock && window.oagConciergeBlock.regions) || [
@@ -28,6 +29,7 @@
       theme: { type: "string", default: "dark" },
       accent: { type: "string", default: "" },
       radius: { type: "number", default: 12 },
+      hide: { type: "string", default: "lodging" },
     },
     edit: function (props) {
       var attrs = props.attributes;
@@ -129,6 +131,17 @@
               },
               min: 0,
               max: 24,
+            }),
+            el(ToggleControl, {
+              label: __("Hide competing lodging", "our-area-guide-concierge"),
+              checked: attrs.hide === "lodging" || (typeof attrs.hide === "string" && attrs.hide.indexOf("lodging") !== -1),
+              onChange: function (value) {
+                setAttributes({ hide: value ? "lodging" : "" });
+              },
+              help: __(
+                "On by default for vacation rentals and hotels. Uncheck for blogs and chambers.",
+                "our-area-guide-concierge"
+              ),
             })
           )
         ),
